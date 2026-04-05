@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1>My Guitar Collection</h1>
+        <p class="text-muted">Manage your personal guitar collection</p>
+    </div>
+    <div class="col text-end">
+        <a href="{{ url_for('add_guitar') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add New Guitar
+        </a>
+    </div>
+</div>
+
+{% if guitars %}
+    <div class="row">
+        {% for guitar in guitars %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">{{ guitar.manufacturer }} {{ guitar.model }}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <strong>Type:</strong> {{ guitar.guitar_type.title() }}<br>
+                            <strong>Strings:</strong> {{ guitar.number_of_strings }}<br>
+                            {% if guitar.year_made %}<strong>Year:</strong> {{ guitar.year_made }}<br>{% endif %}
+                            {% if guitar.color %}<strong>Color:</strong> {{ guitar.color }}<br>{% endif %}
+                        </p>
+                        {% if guitar.description %}
+                            <p class="card-text text-muted">{{ guitar.description[:100] }}{% if guitar.description|length > 100 %}...{% endif %}</p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <div class="btn-group w-100" role="group">
+                            <a href="{{ url_for('view_guitar', id=guitar.id) }}" class="btn btn-outline-primary btn-sm">View</a>
+                            <a href="{{ url_for('edit_guitar', id=guitar.id) }}" class="btn btn-outline-secondary btn-sm">Edit</a>
+                            <form action="{{ url_for('delete_guitar', id=guitar.id) }}" method="POST" style="display: inline;">
+                                <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Are you sure you want to delete this guitar?')">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <h3>No guitars in your collection yet</h3>
+        <p class="text-muted">Start by adding your first guitar to the collection!</p>
+        <a href="{{ url_for('add_guitar') }}" class="btn btn-primary">Add Your First Guitar</a>
+    </div>
+{% endif %}
+{% endblock %}

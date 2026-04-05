@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2>{{ guitar.manufacturer }} {{ guitar.model }}</h2>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5>Basic Information</h5>
+                        <p><strong>Manufacturer:</strong> {{ guitar.manufacturer }}</p>
+                        <p><strong>Model:</strong> {{ guitar.model }}</p>
+                        <p><strong>Type:</strong> {{ guitar.guitar_type.title() }}</p>
+                        <p><strong>Number of Strings:</strong> {{ guitar.number_of_strings }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5>Additional Details</h5>
+                        {% if guitar.year_made %}<p><strong>Year Made:</strong> {{ guitar.year_made }}</p>{% endif %}
+                        {% if guitar.color %}<p><strong>Color:</strong> {{ guitar.color }}</p>{% endif %}
+                        <p><strong>Date Added:</strong> {{ guitar.date_added.strftime('%B %d, %Y') }}</p>
+                    </div>
+                </div>
+                
+                {% if guitar.description %}
+                    <hr>
+                    <h5>Description</h5>
+                    <p>{{ guitar.description }}</p>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to Collection</a>
+                    <div>
+                        <a href="{{ url_for('edit_guitar', id=guitar.id) }}" class="btn btn-primary">Edit Guitar</a>
+                        <form action="{{ url_for('delete_guitar', id=guitar.id) }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this guitar?')">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
